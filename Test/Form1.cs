@@ -12,7 +12,7 @@ namespace Test
 {
     public partial class Form1 : Form
     {
-        List<person> persons=new List<person>();
+        List<person> persons = new List<person>();
         public Form1()
         {
             InitializeComponent();
@@ -23,7 +23,6 @@ namespace Test
             txtCode.Text = "";
             txtLastname.Text = "";
             txtName.Text = "";
-
             btnadd.Enabled = false;
         }
 
@@ -34,6 +33,7 @@ namespace Test
             personC.lastName = txtLastname.Text;
             personC.code_n = txtCode.Text;
             personC.gender = cmbgender.Text;
+            personC.id += 1;
             persons.Add(personC);
             dgv();
             pnl.Visible = false;
@@ -48,6 +48,17 @@ namespace Test
         private void dgv()
         {
             dataGridView1.DataSource = persons.ToList();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count > 0)
+            {
+                int index = dataGridView1.SelectedRows[0].Index;
+                persons.RemoveAt(index);
+                dgv();
+            }
+
         }
     }
 }

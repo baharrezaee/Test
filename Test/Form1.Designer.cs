@@ -40,6 +40,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.btnsave = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.pnl.SuspendLayout();
             this.SuspendLayout();
@@ -57,7 +58,7 @@
             // 
             // btnadd
             // 
-            this.btnadd.Location = new System.Drawing.Point(654, 70);
+            this.btnadd.Location = new System.Drawing.Point(654, 50);
             this.btnadd.Name = "btnadd";
             this.btnadd.Size = new System.Drawing.Size(122, 43);
             this.btnadd.TabIndex = 1;
@@ -167,11 +168,22 @@
             this.btnsave.UseVisualStyleBackColor = true;
             this.btnsave.Click += new System.EventHandler(this.btnsave_Click);
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(654, 109);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(122, 43);
+            this.button1.TabIndex = 3;
+            this.button1.Text = "حذف کردن فرد";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 536);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.pnl);
             this.Controls.Add(this.btnadd);
             this.Controls.Add(this.dataGridView1);
@@ -199,6 +211,7 @@
         private System.Windows.Forms.TextBox txtLastname;
         private System.Windows.Forms.TextBox txtName;
         private System.Windows.Forms.Button btnsave;
+        private System.Windows.Forms.Button button1;
     }
 }
 
