@@ -52,13 +52,70 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmMain.Designer.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmShowStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmShowStudent.Designer.cs">
+      <DependentUpon>FrmShowStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmShowTeacher.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShowTeacher.Designer.cs">
+      <DependentUpon>frmShowTeacher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStudent.Designer.cs">
+      <DependentUpon>frmStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmTeacher.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmTeacher.Designer.cs">
+      <DependentUpon>FrmTeacher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gendar.cs" />
+    <Compile Include="Payam.cs" />
     <Compile Include="Person.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ToValidatenationalCode.cs" />
-    <Compile Include="Validate.cs" />
+    <Compile Include="ExtensionMethod.cs" />
+    <Compile Include="OperationResult.cs" />
+    <Compile Include="Student.cs" />
+    <Compile Include="StudentManager.cs" />
+    <Compile Include="Teacher.cs" />
+    <Compile Include="TeacherManager.cs" />
+    <Compile Include="TextBoxCustom.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TextBoxCustom.Designer.cs">
+      <DependentUpon>TextBoxCustom.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmShowStudent.resx">
+      <DependentUpon>FrmShowStudent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmShowTeacher.resx">
+      <DependentUpon>frmShowTeacher.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStudent.resx">
+      <DependentUpon>frmStudent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmTeacher.resx">
+      <DependentUpon>FrmTeacher.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -69,6 +126,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="TextBoxCustom.resx">
+      <DependentUpon>TextBoxCustom.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

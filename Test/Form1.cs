@@ -22,7 +22,9 @@ namespace Test
         }
         private void button1_Click(object sender, EventArgs e)
         {
+
             pnl.Visible = true;
+            panel1.Visible = true;
             btnadd.Enabled = false;
             btnupdate.Visible = false;
             btnsave.Visible = true;
@@ -39,35 +41,41 @@ namespace Test
         }
         public void Isvalid(Person Person) // data vlidation
         {
-            var validate = Person.validation();
+            var validate = Person.Validation();
             if (validate.IsValide)
             {
                 persons.Add(Person);
-                dgv();
+                DgvReLoad();
                 pnl.Visible = false;
+                panel1.Visible = false;
                 btnadd.Enabled = true;
                 btnchange.Enabled = true;
                 btnremove.Enabled = true;
             }
             else
-                MessageBox.Show(validate.ErrorMessage);
+                Payam.SendPayam(validate.ErrorMessage);
         }
         public void Add(Person Person)//add txt to instance person
         {
             Person.Name = txtName.Text;
             Person.LastName = txtLastname.Text;
             Person.CodeNationality = txtCode.Text;
-            Person.Gender = cmbgender.Text;
+            if (rdbman.Checked)
+                Person.Gender = Gendar.man;
+            else if (rdbwoman.Checked)
+                Person.Gender = Gendar.woman;
+            else
+                Person.Gender = Gendar.perferNotToSay;
             Person.Id += 1;
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-            dgv();
+            DgvReLoad();
             btnchange.Enabled = false;
             btnremove.Enabled = false;
         }
 
-        private void dgv()
+        private void DgvReLoad()
         {
             dataGridView1.DataSource = persons.ToList();
         }
@@ -78,31 +86,38 @@ namespace Test
             {
                 int index = dataGridView1.SelectedRows[0].Index;
                 persons.RemoveAt(index);
-                dgv();
+                DgvReLoad();
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)// edit button
-        {
-            pnl.Visible = true;
-            btnsave.Visible = false;
-            btnupdate.Visible = true;
-            edit();
-        }
-        public void edit()//fill out textbox
+        private void button2_Click(object sender, EventArgs e)// edit butto
         {
             if (dataGridView1.SelectedRows.Count > 0)
             {
-                int index = dataGridView1.SelectedRows[0].Index;
-                txtName.Text = persons[index].Name;
-                txtLastname.Text = persons[index].LastName;
-                txtCode.Text = persons[index].CodeNationality;
-                cmbgender.Text = persons[index].Gender;
-
+                pnl.Visible = true;
+                panel1.Visible = true;
+                btnsave.Visible = false;
+                btnupdate.Visible = true;
+                edit();
             }
             else
-                MessageBox.Show("select a row to edit");
+                Payam.SendPayam("select a row to edit");
 
+        }
+        public void edit()//fill out textbox
+        {
+
+            int index = dataGridView1.SelectedRows[0].Index;
+            txtName.Text = persons[index].Name;
+            txtLastname.Text = persons[index].LastName;
+            txtCode.Text = persons[index].CodeNationality;
+            if (persons[index].Gender == Gendar.woman)
+                rdbwoman.Checked = true;
+            else
+                if (persons[index].Gender == Gendar.man)
+                rdbman.Checked = true;
+            else
+                rdbprefer.Checked = true;
         }
         private void txtName_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -126,23 +141,29 @@ namespace Test
         {
             Person person = new Person();
             Add(person);
-              var validate = person.validation();
-              if (validate.IsValide)
-              {
-                  int index = dataGridView1.SelectedRows[0].Index;
-                  persons[index].Name = txtName.Text;
-                  persons[index].LastName = txtLastname.Text;
-                  persons[index].CodeNationality = txtCode.Text;
-                  persons[index].Gender = cmbgender.Text;
-                  dgv();
+            var validate = person.Validation();
+            if (validate.IsValide)
+            {
+                int index = dataGridView1.SelectedRows[0].Index;
+                persons[index].Name = txtName.Text;
+                persons[index].LastName = txtLastname.Text;
+                persons[index].CodeNationality = txtCode.Text;
+                if (rdbman.Checked)
+                    persons[index].Gender = Gendar.man;
+                else if (rdbwoman.Checked)
+                    persons[index].Gender = Gendar.woman;
+                else
+                    persons[index].Gender = Gendar.perferNotToSay;
+                DgvReLoad();
 
-                  pnl.Visible = false;
-                  btnadd.Enabled = true;
-                  btnchange.Enabled = true;
-                  btnremove.Enabled = true;
-              }
-              else
-                  MessageBox.Show(validate.ErrorMessage);
+                pnl.Visible = false;
+                panel1.Visible = false;
+                btnadd.Enabled = true;
+                btnchange.Enabled = true;
+                btnremove.Enabled = true;
+            }
+            else
+                MessageBox.Show(validate.ErrorMessage);
 
         }
     }

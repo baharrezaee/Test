@@ -12,33 +12,29 @@ namespace Test
         public string Name { get; set; }
         public string LastName { get; set; }
         public string CodeNationality { get; set; }
-        public string Gender { get; set; }
+        public Gendar Gender { get; set; }
+        public virtual string FullName { get; set; }
 
-        public Validate validation()
+        public virtual OperationResult Validation()
         {
-            Validate validate = new Validate();
-            if (Name == "")
+            OperationResult Validate = new OperationResult();
+            if (string.IsNullOrEmpty(Name))
             {
-                validate.IsValide = false;
-                validate.ErrorMessage = "نام خالی ست.";
+                Validate.IsValide = false;
+                Validate.ErrorMessage = "نام خالی ست.";
             }
-            if (LastName == "")
+            else if (string.IsNullOrEmpty(LastName))
             {
-                validate.IsValide = false;
-                validate.ErrorMessage = "نام خانوادگی خالی ست.";
+                Validate.IsValide = false;
+                Validate.ErrorMessage = "نام خانوادگی خالی ست.";
             }
-
-            if (Gender != "زن" && Gender != "مرد")
+            else if (!CodeNationality.IsValidCode())
             {
-                validate.IsValide = false;
-                validate.ErrorMessage = "جنسیت نامعتبر است";
+                Validate.IsValide = false;
+                Validate.ErrorMessage = "کد ملی نامعتبر است.";
             }
-            if (!CodeNationality.ToValidateNationalityCode())
-            {
-                validate.IsValide = false;
-                validate.ErrorMessage = "کد ملی نامعتبر است.";
-            }
-            return validate;
+            else Validate.IsValide = true;
+            return Validate;
         }
     }
 }

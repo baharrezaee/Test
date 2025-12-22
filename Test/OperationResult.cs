@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Test
 {
-    public class Validate
+    public class OperationResult
     {
-        public bool IsValide =true;
-        public string ErrorMessage = "";
+        public bool IsValide { get; set; }
+        public string ErrorMessage { get; set; }
     }
 }

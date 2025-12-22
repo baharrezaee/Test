@@ -1,26 +1,28 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace Test
 {
-    static class ToValidatenationalCode
+    static class ExtensionMethod
     {
-        static public bool ToValidateNationalityCode(this string nationalCode)
+        static public bool IsValidCode(this string code)
         {
             bool valid = true;
             try
             {
-                char[] chArray = nationalCode.ToCharArray();
+                char[] chArray = code.ToCharArray();
                 int[] numArray = new int[chArray.Length];
                 for (int i = 0; i < chArray.Length; i++)
                 {
                     numArray[i] = (int)char.GetNumericValue(chArray[i]);
                 }
                 int num2 = numArray[9];
-                switch (nationalCode)
+                switch (code)
                 {
                     case "0000000000":
                     case "1111111111":
@@ -35,24 +37,33 @@ namespace Test
                         valid = false;
                         break;
                 }
-                if(nationalCode.Length!=10)//just for iranian national code
+                if (code.Length != 10)//just for iranian national code
                     valid = false;
                 int num3 = ((((((((numArray[0] * 10) + (numArray[1] * 9)) + (numArray[2] * 8)) + (numArray[3] * 7)) + (numArray[4] * 6)) + (numArray[5] * 5)) + (numArray[6] * 4)) + (numArray[7] * 3)) + (numArray[8] * 2);
                 int num4 = num3 - ((num3 / 11) * 11);
-                if ((((num4 == 0) && (num2 == num4)) || ((num4 == 1) && (num2 == 1))) || ((num4 > 1) && (num2 == Math.Abs((int)(num4 - 11)))))
-                {
-                    //"کد ملی صحیح می باشد"
-                }
-                else
-                {
-                    valid = false;
-                }
+
+
+                /*for (int i = 0; i < PersonsList.GetPerson().Count; i++)
+                    if (PersonsList.GetPerson()[i]. == txtNationalCode.Text)
+                    {
+                        MessageBox.Show("کد ملی تکراری است.");
+                        valid = false;
+                        break;
+                    }
+                for (int i = 0; i < PersonsList.GetPerson().Count; i++)
+                    if (PersonsList.GetPerson()[i].NationalCode == code)
+                    {
+                        MessageBox.Show("کد ملی تکراری است.");
+                        valid = false;
+                        break;
+                    }*/
             }
             catch
             {
                 valid = false;
             }
             return valid;
+
         }
     }
 }
