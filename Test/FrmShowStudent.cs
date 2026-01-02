@@ -42,7 +42,7 @@ namespace Test
                 stmanager.Remove(index);
             }
             else
-                Payam.SendPayam("سطر مورد نظر را النخاب کنید");
+                Payam.SendPayam(Message.SelectRow);
 
         }
 
@@ -54,7 +54,7 @@ namespace Test
         private void btngetall_Click(object sender, EventArgs e)
         {
             if (studentdgv.Rows.Count == 0)
-                Payam.SendPayam("لیست خالی است");
+                Payam.SendPayam(Message.EmptyList);
             else
                 ReloadDGV();
         }
@@ -65,8 +65,9 @@ namespace Test
             {
                 int index = studentdgv.SelectedRows[0].Index;
                 var rowedit = studentdgv.SelectedRows[0];
-                Student student=rowedit.DataBoundItem as Student;
-                if (student != null) {
+                Student student = rowedit.DataBoundItem as Student;
+                if (student != null)
+                {
                     frmStudent editSt = new frmStudent(student, index);
                     editSt.btnsave_newsave.Enabled = false;
                     editSt.btnsave_newsave.Text = "ذخیره";
@@ -75,10 +76,32 @@ namespace Test
                     editSt.btnsave_newsave.Enabled = true;
                 }
                 else
-                    Payam.SendPayam("مشکلی در به روزرسانی اطلاعات رخ داده است");
+                    Payam.SendPayam(Message.UpDateError);/////////
             }
             else
-                Payam.SendPayam("سطر مورد نظر را انتخاب کنید");
+                Payam.SendPayam(Message.SelectRow);/////////////
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (String.IsNullOrEmpty(txtsearch.Text))
+                Payam.SendPayam(Message.TxtboxIsEmpty);
+            else
+            {
+                var result = studentList.GetByStudentCode(txtsearch.Text);
+                if (!result.IsValide)
+                {
+                    Payam.SendPayam(result.ErrorMessage);
+                    return;
+                }
+                var studentSerach = result.Data;
+                MessageBox.Show(studentSerach.FullName);
+            }
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
 
         }
     }

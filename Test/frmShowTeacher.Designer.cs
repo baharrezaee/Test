@@ -34,7 +34,6 @@
             this.btnedit = new System.Windows.Forms.Button();
             this.btngetall = new System.Windows.Forms.Button();
             this.Teacherdgv = new System.Windows.Forms.DataGridView();
-            this.splitter1 = new System.Windows.Forms.Splitter();
             this.clnname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnlastname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnnationcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -42,6 +41,9 @@
             this.clnaddress = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clncourse = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnmobile = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.splitter1 = new System.Windows.Forms.Splitter();
+            this.button1 = new System.Windows.Forms.Button();
+            this.txtsearch = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -57,6 +59,8 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.button1);
+            this.splitContainer1.Panel1.Controls.Add(this.txtsearch);
             this.splitContainer1.Panel1.Controls.Add(this.btnadd);
             this.splitContainer1.Panel1.Controls.Add(this.btnremove);
             this.splitContainer1.Panel1.Controls.Add(this.btnedit);
@@ -132,14 +136,6 @@
             this.Teacherdgv.Size = new System.Drawing.Size(535, 450);
             this.Teacherdgv.TabIndex = 0;
             // 
-            // splitter1
-            // 
-            this.splitter1.Location = new System.Drawing.Point(0, 0);
-            this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(3, 450);
-            this.splitter1.TabIndex = 2;
-            this.splitter1.TabStop = false;
-            // 
             // clnname
             // 
             this.clnname.DataPropertyName = "Name";
@@ -195,6 +191,31 @@
             this.clnmobile.Name = "clnmobile";
             this.clnmobile.Width = 150;
             // 
+            // splitter1
+            // 
+            this.splitter1.Location = new System.Drawing.Point(0, 0);
+            this.splitter1.Name = "splitter1";
+            this.splitter1.Size = new System.Drawing.Size(3, 450);
+            this.splitter1.TabIndex = 2;
+            this.splitter1.TabStop = false;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(8, 17);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(69, 94);
+            this.button1.TabIndex = 6;
+            this.button1.Text = "جستوجو بر اساس موبایل";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // txtsearch
+            // 
+            this.txtsearch.Location = new System.Drawing.Point(98, 31);
+            this.txtsearch.Name = "txtsearch";
+            this.txtsearch.Size = new System.Drawing.Size(100, 26);
+            this.txtsearch.TabIndex = 7;
+            // 
             // frmShowTeacher
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -230,5 +251,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn clnaddress;
         private System.Windows.Forms.DataGridViewTextBoxColumn clncourse;
         private System.Windows.Forms.DataGridViewTextBoxColumn clnmobile;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtsearch;
     }
 }

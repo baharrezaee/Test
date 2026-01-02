@@ -37,14 +37,14 @@
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(221, 26);
             this.textBox1.TabIndex = 0;
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+         //   this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // TextBoxCustom
             // 
             this.Controls.Add(this.textBox1);
             this.Name = "TextBoxCustom";
             this.Size = new System.Drawing.Size(226, 32);
-            this.TextChanged += new System.EventHandler(this.TextBoxCustom_TextChanged);
+           // this.TextChanged += new System.EventHandler(this.TextBoxCustom_TextChanged);
             this.ResumeLayout(false);
             this.PerformLayout();
 

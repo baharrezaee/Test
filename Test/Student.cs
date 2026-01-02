@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
@@ -11,6 +12,7 @@ namespace Test
 {
     public class Student : Person
     {
+        [Required(ErrorMessage = "کد دانش آموزی خالی است.")]
         public string StudentCode { get; set; }
         public string Grade { get; set; }
         public override string FullName { get => $"{Name} {LastName} :{Grade}"; }
@@ -35,7 +37,7 @@ namespace Test
             if (!StudentCode.IsValidCode())
             {
                 validate.IsValide = false;
-                validate.ErrorMessage = "کد دانش آموزی نامعتبر است";
+                validate.ErrorMessage = Message.UnvalidStudentCode;
             }
 
             return validate;

@@ -30,17 +30,19 @@
         {
             this.splitter1 = new System.Windows.Forms.Splitter();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.studentdgv = new System.Windows.Forms.DataGridView();
-            this.btngetall = new System.Windows.Forms.Button();
-            this.btnedit = new System.Windows.Forms.Button();
-            this.btnremove = new System.Windows.Forms.Button();
             this.btnadd = new System.Windows.Forms.Button();
+            this.btnremove = new System.Windows.Forms.Button();
+            this.btnedit = new System.Windows.Forms.Button();
+            this.btngetall = new System.Windows.Forms.Button();
+            this.studentdgv = new System.Windows.Forms.DataGridView();
             this.clnname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnlastname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnnationcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colgender = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colgrade = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clnstucode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.txtsearch = new System.Windows.Forms.TextBox();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -55,7 +57,6 @@
             this.splitter1.Size = new System.Drawing.Size(3, 450);
             this.splitter1.TabIndex = 0;
             this.splitter1.TabStop = false;
-//            this.splitter1.SplitterMoved += new System.Windows.Forms.SplitterEventHandler(this.splitter1_SplitterMoved);
             // 
             // splitContainer1
             // 
@@ -65,6 +66,8 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.button1);
+            this.splitContainer1.Panel1.Controls.Add(this.txtsearch);
             this.splitContainer1.Panel1.Controls.Add(this.btnadd);
             this.splitContainer1.Panel1.Controls.Add(this.btnremove);
             this.splitContainer1.Panel1.Controls.Add(this.btnedit);
@@ -76,7 +79,50 @@
             this.splitContainer1.Size = new System.Drawing.Size(938, 450);
             this.splitContainer1.SplitterDistance = 304;
             this.splitContainer1.TabIndex = 1;
-  //          this.splitContainer1.SplitterMoved += new System.Windows.Forms.SplitterEventHandler(this.splitContainer1_SplitterMoved);
+            // 
+            // btnadd
+            // 
+            this.btnadd.AutoSize = true;
+            this.btnadd.Location = new System.Drawing.Point(98, 142);
+            this.btnadd.Name = "btnadd";
+            this.btnadd.Size = new System.Drawing.Size(98, 51);
+            this.btnadd.TabIndex = 5;
+            this.btnadd.Text = "ثبت جدید";
+            this.btnadd.UseVisualStyleBackColor = true;
+            this.btnadd.Click += new System.EventHandler(this.btnadd_Click);
+            // 
+            // btnremove
+            // 
+            this.btnremove.AutoSize = true;
+            this.btnremove.Location = new System.Drawing.Point(98, 222);
+            this.btnremove.Name = "btnremove";
+            this.btnremove.Size = new System.Drawing.Size(98, 51);
+            this.btnremove.TabIndex = 4;
+            this.btnremove.Text = "حذف";
+            this.btnremove.UseVisualStyleBackColor = true;
+            this.btnremove.Click += new System.EventHandler(this.btnremove_Click);
+            // 
+            // btnedit
+            // 
+            this.btnedit.AutoSize = true;
+            this.btnedit.Location = new System.Drawing.Point(98, 296);
+            this.btnedit.Name = "btnedit";
+            this.btnedit.Size = new System.Drawing.Size(98, 51);
+            this.btnedit.TabIndex = 3;
+            this.btnedit.Text = "به روزرسانی";
+            this.btnedit.UseVisualStyleBackColor = true;
+            this.btnedit.Click += new System.EventHandler(this.btnedit_Click);
+            // 
+            // btngetall
+            // 
+            this.btngetall.AutoSize = true;
+            this.btngetall.Location = new System.Drawing.Point(98, 373);
+            this.btngetall.Name = "btngetall";
+            this.btngetall.Size = new System.Drawing.Size(98, 51);
+            this.btngetall.TabIndex = 2;
+            this.btngetall.Text = "نمایش";
+            this.btngetall.UseVisualStyleBackColor = true;
+            this.btngetall.Click += new System.EventHandler(this.btngetall_Click);
             // 
             // studentdgv
             // 
@@ -95,51 +141,6 @@
             this.studentdgv.RowTemplate.Height = 28;
             this.studentdgv.Size = new System.Drawing.Size(630, 450);
             this.studentdgv.TabIndex = 0;
-    //        this.studentdgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.studentdgv_CellContentClick);
-            // 
-            // btngetall
-            // 
-            this.btngetall.AutoSize = true;
-            this.btngetall.Location = new System.Drawing.Point(98, 373);
-            this.btngetall.Name = "btngetall";
-            this.btngetall.Size = new System.Drawing.Size(98, 51);
-            this.btngetall.TabIndex = 2;
-            this.btngetall.Text = "نمایش";
-            this.btngetall.UseVisualStyleBackColor = true;
-            this.btngetall.Click += new System.EventHandler(this.btngetall_Click);
-            // 
-            // btnedit
-            // 
-            this.btnedit.AutoSize = true;
-            this.btnedit.Location = new System.Drawing.Point(98, 296);
-            this.btnedit.Name = "btnedit";
-            this.btnedit.Size = new System.Drawing.Size(98, 51);
-            this.btnedit.TabIndex = 3;
-            this.btnedit.Text = "به روزرسانی";
-            this.btnedit.UseVisualStyleBackColor = true;
-            this.btnedit.Click += new System.EventHandler(this.btnedit_Click);
-            // 
-            // btnremove
-            // 
-            this.btnremove.AutoSize = true;
-            this.btnremove.Location = new System.Drawing.Point(98, 222);
-            this.btnremove.Name = "btnremove";
-            this.btnremove.Size = new System.Drawing.Size(98, 51);
-            this.btnremove.TabIndex = 4;
-            this.btnremove.Text = "حذف";
-            this.btnremove.UseVisualStyleBackColor = true;
-            this.btnremove.Click += new System.EventHandler(this.btnremove_Click);
-            // 
-            // btnadd
-            // 
-            this.btnadd.AutoSize = true;
-            this.btnadd.Location = new System.Drawing.Point(98, 142);
-            this.btnadd.Name = "btnadd";
-            this.btnadd.Size = new System.Drawing.Size(98, 51);
-            this.btnadd.TabIndex = 5;
-            this.btnadd.Text = "ثبت جدید";
-            this.btnadd.UseVisualStyleBackColor = true;
-            this.btnadd.Click += new System.EventHandler(this.btnadd_Click);
             // 
             // clnname
             // 
@@ -189,6 +190,24 @@
             this.clnstucode.Name = "clnstucode";
             this.clnstucode.Width = 150;
             // 
+            // txtsearch
+            // 
+            this.txtsearch.Location = new System.Drawing.Point(108, 26);
+            this.txtsearch.Name = "txtsearch";
+            this.txtsearch.Size = new System.Drawing.Size(100, 26);
+            this.txtsearch.TabIndex = 1;
+            this.txtsearch.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(18, 12);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(69, 94);
+            this.button1.TabIndex = 1;
+            this.button1.Text = "جستوجوبرا اساس کد دانش آموزی";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // FrmShowStudent
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -225,5 +244,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colgender;
         private System.Windows.Forms.DataGridViewTextBoxColumn colgrade;
         private System.Windows.Forms.DataGridViewTextBoxColumn clnstucode;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox txtsearch;
     }
 }

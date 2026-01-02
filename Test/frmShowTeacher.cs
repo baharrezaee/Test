@@ -41,7 +41,7 @@ namespace Test
                 techmanager.Remove(index);
             }
             else
-                Payam.SendPayam("سطر مورد نظر را النخاب کنید");
+                Payam.SendPayam(Message.SelectRow);
 
         }
         private void FrmShowStudent_Load(object sender, EventArgs e)
@@ -52,7 +52,7 @@ namespace Test
         private void btngetall_Click(object sender, EventArgs e)
         {
             if (Teacherdgv.Rows.Count == 0)
-                Payam.SendPayam("لیست خالی است");
+                Payam.SendPayam(Message.EmptyList);
             else
                 ReloadDGV();// not sure
         }
@@ -73,11 +73,27 @@ namespace Test
                     edit_tch.btnsave_newsave.Enabled = true;
                 }
                 else
-                    Payam.SendPayam("مشکلی در به روزرسانی اطلاعات رخ داده است");
+                    Payam.SendPayam(Message.UpDateError);
             }
             else
-                Payam.SendPayam("سطر مورد نظر را انتخاب کنید");
+                Payam.SendPayam(Message.SelectRow);
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (String.IsNullOrEmpty(txtsearch.Text))
+                Payam.SendPayam(Message.TxtboxIsEmpty);
+            else
+            {
+                var result = TeacherList.GetByMobile(txtsearch.Text);
+                if (!result.IsValide)
+                {
+                    Payam.SendPayam(result.ErrorMessage);
+                    return;
+                }
+                var studentSerach = result.Data;
+                MessageBox.Show(studentSerach.FullName);
+            }
+        }
     }
 }

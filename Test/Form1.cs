@@ -101,7 +101,7 @@ namespace Test
                 edit();
             }
             else
-                Payam.SendPayam("select a row to edit");
+                Payam.SendPayam(Message.SelectRow);
 
         }
         public void edit()//fill out textbox

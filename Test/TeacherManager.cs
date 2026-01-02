@@ -25,13 +25,13 @@ namespace Test
         {
 
             Teachers.Add(teacher);
-            Payam.SendPayam("با موفقیت ثبت شد");
+            Payam.SendPayam(Message.SucssusfullySaved);
             MyEvent();
         }
         public void Remove(int index)
         {
             Teachers.RemoveAt(index);
-            Payam.SendPayam("با موفقیت خذف شد");
+            Payam.SendPayam(Message.UnSuccusfullySaved);
             MyEvent();
         }
         public void Edit(int index)
@@ -48,7 +48,21 @@ namespace Test
             if (Reload_DGVTeacher != null)
                 Reload_DGVTeacher();
         }
-        public OperationResult IsDuplicateTeacher(string nationalcode, string mobile)//not sure {question concept}
+        public OperationResult<Teacher> GetByMobile(string mobile)
+        {
+            try
+            {
+                var tech = Teachers.FirstOrDefault(t => t.Mobile == mobile);
+                if (tech == null)
+                    return OperationResult<Teacher>.fail(Message.UnSucssusfullySearch);
+                return OperationResult<Teacher>.Success(Message.SucssusfullySearch, tech);
+            }
+            catch
+            {
+                return OperationResult<Teacher>.fail(Message.Exception);
+            }
+        }
+        public OperationResult IsDuplicateTeacher(string nationalcode, string mobile)//not sure {question concept}//////////////////
         {
             OperationResult Validate = new OperationResult();
             if (Teachers.Count != 0)
@@ -57,7 +71,7 @@ namespace Test
                     if (OneTeacher.CodeNationality == nationalcode && OneTeacher.Mobile == mobile)
                     {
                         Validate.IsValide = false;
-                        Validate.ErrorMessage = "  کد ملی و شماره موبایل تکراری است.  ";
+                        Validate.ErrorMessage = Message.DuplicateTelAndNaionalCode;
                     }
                     else
                         Validate.IsValide = true;

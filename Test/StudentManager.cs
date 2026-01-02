@@ -23,13 +23,13 @@ namespace Test
         public void Add(Student student)
         {
             Students.Add(student);
-            Payam.SendPayam("با موفقیت ثبت شد");
+            Payam.SendPayam(Message.SucssusfullySaved);
             MyEvent();
         }
         public void Remove(int index)
         {
             Students.RemoveAt(index);
-            Payam.SendPayam("با موفقیت خذف شد");
+            Payam.SendPayam(Message.UnSuccusfullySaved);
             MyEvent();
         }
         public void Edit(int index)
@@ -40,6 +40,20 @@ namespace Test
         public void GetAll(Student student)
         {
             MyEvent();
+        }
+        public OperationResult<Student> GetByStudentCode(string studentCode)
+        {
+            try
+            {
+                var st = Students.FirstOrDefault(t => t.StudentCode == studentCode);
+                if (st == null)
+                {
+
+                    return OperationResult<Student>.fail(Message.UnSucssusfullySearch);
+                }
+                return OperationResult<Student>.Success(Message.SucssusfullySearch, st);
+            }
+            catch { return OperationResult<Student>.fail(Message.UnSucssusfullySearch); }
         }
         private void MyEvent()
         {
@@ -56,12 +70,12 @@ namespace Test
                     if (OneStudent.CodeNationality == nationalcode)
                     {
                         Validate.IsValide = false;
-                        Validate.ErrorMessage = "کد ملی تکراری است.";
+                        Validate.ErrorMessage = Message.DuplicateNationalCode;
                     }
                     else if (OneStudent.StudentCode == studentCode)
                     {
                         Validate.IsValide = false;
-                        Validate.ErrorMessage = "کد دانش آموزی تکراری است.";
+                        Validate.ErrorMessage = Message.DuplicateStudentCode;
                     }
                     else
                         Validate.IsValide = true;
